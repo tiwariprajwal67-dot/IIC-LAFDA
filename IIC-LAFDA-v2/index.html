@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IIC Lafda</title>
+<meta name="description" content="IIC Lafda - fight your friends online. Create a room, share the code, pick your fighter and fire your ultimate.">
+<meta property="og:title" content="IIC Lafda">
+<meta property="og:description" content="Join my room and fight me. Pick a fighter, land hits and use your ultimate.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e0816">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%8A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="menu">
+
+<div class="bg" aria-hidden="true"><div class="bg-photo"></div><div class="bg-grad"></div><canvas id="fxc"></canvas></div>
+
+<header class="topbar">
+ <div class="brand"><span class="brand-mark">IL</span><b>IIC LAFDA</b></div>
+ <div class="top-actions">
+  <span class="pill" id="netPill"><i></i><span id="netTxt">Checking...</span></span>
+  <button class="icon-btn" id="bMus" title="Music (M)">Music: off</button>
+  <button class="icon-btn" id="bFs" title="Fullscreen">Fullscreen</button>
+ </div>
+</header>
+
+<main id="ui">
+ <section id="menu">
+  <div class="hero">
+   <div class="beams" aria-hidden="true"></div>
+   <p class="eyebrow">FRIENDS EDITION</p>
+   <h1 class="logo"><span>IIC</span> LAFDA</h1>
+   <p class="tag">Pick a fighter. Fire your ultimate. Settle it in the courtyard.</p>
+   <div class="chips-row"><span class="hchip" id="chipF"></span><span class="hchip">3 stages</span><span class="hchip">Online 1v1</span><span class="hchip">Works on phones</span></div>
+  </div>
+  <div class="cards">
+   <article class="card">
+    <div class="card-ico">+</div>
+    <h3>Create a room</h3>
+    <p>Get a code and invite a friend on any device.</p>
+    <button class="btn primary" id="bCreate" disabled>Create room</button>
+   </article>
+   <article class="card">
+    <div class="card-ico">#</div>
+    <h3>Join a room</h3>
+    <p>Type the code, or open your friend's invite link.</p>
+    <div class="joinrow"><input id="code" maxlength="40" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="bJoin" disabled>Join</button></div>
+   </article>
+   <article class="card">
+    <div class="card-ico">&gt;</div>
+    <h3>Practice</h3>
+    <p>Warm up against the computer.</p>
+    <button class="btn ghost" id="bCpu">Practice vs CPU</button>
+   </article>
+  </div>
+  <p class="status" id="st"></p>
+  <div class="showcase">
+   <button class="spot" id="spot" title="Click to practice with this fighter">
+    <div class="spot-ring"><canvas id="spotCv"></canvas></div>
+    <div class="spot-info"><span class="spot-no" id="spotNo"></span><b id="spotName"></b>
+     <div class="stat"><span>Speed</span><div class="bar"><i id="spSpd"></i></div></div>
+     <div class="stat"><span>Power</span><div class="bar"><i id="spPow"></i></div></div>
+     <span class="spot-go">Click to practice with this fighter</span></div>
+   </button>
+   <div class="strip" id="strip"></div>
+  </div>
+  <div class="howto">
+   <h4>How to play</h4>
+   <div class="howto-grid">
+    <div class="how"><div class="k-desk"><kbd>A</kbd><kbd>D</kbd></div><div class="k-touch">&lt; &gt;</div><b>Move</b><small>or the arrow keys</small></div>
+    <div class="how"><div class="k-desk"><kbd>W</kbd></div><div class="k-touch">Jump</div><b>Jump</b><small>or arrow up</small></div>
+    <div class="how"><div class="k-desk"><kbd>S</kbd></div><div class="k-touch">Block</div><b>Block</b><small>cuts damage a lot</small></div>
+    <div class="how"><div class="k-desk"><kbd>F</kbd><kbd>G</kbd></div><div class="k-touch">Punch Kick</div><b>Punch &amp; kick</b><small>kicks hit harder</small></div>
+    <div class="how"><div class="k-desk"><kbd>H</kbd></div><div class="k-touch">ULT</div><b>Ultimate</b><small>when the power bar is full</small></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="lobby" hidden>
+  <div class="lobby-head">
+   <button class="btn ghost small" id="bLeave">&larr; Leave</button>
+   <div class="roombox" id="roomBox">
+    <span class="lbl">ROOM CODE</span>
+    <div class="code-tiles" id="codeTiles"></div>
+    <div class="rc-actions"><button class="chip" id="bCopy">Copy code</button><button class="chip" id="bInvite">Copy invite link</button><button class="chip" id="bShare">Share</button></div>
+   </div>
+   <h2 class="practice-title" id="practiceTitle">PRACTICE</h2>
+  </div>
+
+  <div class="vs-strip">
+   <div class="slotcard" id="s1"></div>
+   <div class="vs">VS</div>
+   <div class="slotcard right" id="s2"></div>
+  </div>
+
+  <div class="lobby-grid">
+   <div class="panel roster"><h4>Choose your fighter</h4><div id="grid"></div></div>
+   <aside class="panel preview" id="preview">
+    <div class="pv-top"><div class="pv-portrait"><canvas id="pvCanvas"></canvas></div><div><h3 id="pvName"></h3><p class="pv-sub" id="pvSub"></p></div></div>
+    <div class="stat"><span>Speed</span><div class="bar"><i id="stSpd"></i></div></div>
+    <div class="stat"><span>Power</span><div class="bar"><i id="stPow"></i></div></div>
+    <div class="ult"><span class="ult-lbl">ULTIMATE</span><b id="ultName"></b><p id="ultDesc"></p></div>
+   </aside>
+  </div>
+
+  <div class="panel options">
+   <div class="opt"><label>Stage</label><div class="stage-pick" id="stagePick"></div></div>
+   <div class="opt" id="difRow"><label>CPU level</label><div class="seg" id="difSeg"><button data-d="EASY">Easy</button><button data-d="NORMAL">Normal</button><button data-d="HARD">Hard</button></div></div>
+  </div>
+
+  <div class="actionbar">
+   <p id="hint"></p>
+   <div class="actions"><button class="btn ghost" id="bReady">Ready</button><button class="btn primary big" id="bStart">Start fight</button></div>
+  </div>
+ </section>
+ <p class="legal">An unofficial game made by friends, for friends. <button class="linkbtn" id="bAck">Acknowledgement</button></p>
+</main>
+
+<dialog id="ack" aria-labelledby="ackTitle">
+ <article>
+  <header><h2 id="ackTitle">Acknowledgement</h2><button class="icon-btn" id="ackX" aria-label="Close">Close</button></header>
+  <div class="ack-body">
+   <p class="lead">IIC Lafda is a small, non-commercial game made by a group of friends, for friends to play with each other, purely for fun.</p>
+   <h3>Not connected to any college or institution</h3>
+   <p>This game is not an official project, product or activity of any college, school, university or any other institution. It is not made, approved, sponsored or endorsed by any institution, its management, administration, teachers or staff. None of them were involved in making it, and none of them are responsible for it in any way.</p>
+   <p>The game does not represent any institution and will never be presented as connected to one. If any problem ever comes from this game, it concerns only the friends who made it, and does not involve any institution or its administration.</p>
+   <h3>Backgrounds and names</h3>
+   <p>Some stages use scenery inspired by an ordinary campus building, based on photos taken by the friends. Any names, signs or logos that can be seen in that scenery belong to their respective owners. They appear only as background scenery, they are not the name or identity of this game, and they do not mean that any institution is connected to, or approves of, this game.</p>
+   <h3>Characters and jokes</h3>
+   <p>The characters are cartoon versions of friends, and the ultimate moves and lines are inside jokes made in good humour. Nothing in this game is meant to insult, mock or harm any person or institution. Anyone who would like their face, name or ultimate removed or changed can ask the people who shared this game with them, and it will be changed.</p>
+   <h3>Other people's material</h3>
+   <p>Fonts, sounds and any other material that belongs to someone else stays the property of its owners and is used here only in a small, non-commercial, friends-only way. If an owner asks for something to be removed, it will be removed.</p>
+   <h3>Privacy</h3>
+   <p>There are no accounts and the game does not ask for personal information. Online rooms use a temporary code and a connection service only to link two players.</p>
+   <p class="fine">By playing, you understand that this is only a game, made for fun.</p>
+  </div>
+  <footer><button class="btn primary" id="ackOk">I understand</button></footer>
+ </article>
+</dialog>
+
+<div id="stageWrap">
+ <div class="matchbar"><button class="mini" id="bPause">Pause</button><button class="mini" id="bQuit">Leave</button><button class="mini" id="bFs2">Full</button></div>
+ <canvas id="c" width="960" height="540"></canvas>
+ <div class="pad" id="pad">
+  <div class="dpad"><button data-h="l" aria-label="Left">&lt;</button><button data-h="r" aria-label="Right">&gt;</button><button data-h="b" class="small">Block</button></div>
+  <div class="acts"><button data-t="j">Jump</button><button data-t="p">Punch</button><button data-t="k">Kick</button><button data-t="s" class="ultb">ULT</button></div>
+ </div>
+</div>
+
+<footer class="foot">
+ <b>Keyboard</b> A / D or arrows move, W or Up jump, S or Down block, F punch, G kick, H ultimate, P pause (practice), M music. &nbsp; <b>Phone</b> use the buttons on screen.
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+<div class="rotate-hint" id="rot" hidden>Turn your phone sideways for a bigger screen <button id="rotX">OK</button></div>
+
+<script src="js/helpers.js"></script>
+<script src="js/config.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/portraits.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/render.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/net.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
