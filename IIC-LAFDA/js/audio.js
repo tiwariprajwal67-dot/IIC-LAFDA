@@ -1,5 +1,0 @@
-/* Sound effects, character voices and the music loop. */
-function snd(f,d,t='square',s=0,v=.15){if(!A)return;const n=A.currentTime,o=A.createOscillator(),g=A.createGain();o.type=t;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(Math.max(30,f+s),n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(A.destination);o.start();o.stop(n+d)}
-function nz(d,v){if(!A)return;const n=A.sampleRate*d|0,b=A.createBuffer(1,n,A.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=A.createBufferSource(),g=A.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(A.destination);s.start()}
-function say(c,k){const u=c.sfx[k];if(u){try{const a=(c._a=c._a||{})[k]||(c._a[k]=new Audio(u));a.currentTime=0;a.play().catch(()=>{})}catch(e){}return}
- if(k=='ult'){snd(260*c.voice,.18,'sawtooth',160,.2);setTimeout(()=>snd(390*c.voice,.3,'sawtooth',-120,.2),160)}else snd(230*c.voice,.12,'sawtooth',-90,.12)}
